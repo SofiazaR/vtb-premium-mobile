@@ -19,7 +19,7 @@ export function StatusDetails() {
   const hasPrime = level.id === "prime";
 
   const preserveConditions = [
-    [`Баланс от ${formatMillion(level.threshold)}`, balance >= level.threshold],
+    [`Баланс от ${formatMillion(level.threshold)}`, level.threshold > 0],
     ["Или траты от 125 тыс ₽/мес", false],
     ["Или зарплата от 200 тыс ₽/мес", false],
   ] as const;

@@ -2,7 +2,7 @@ import {
   Bell,
   Car,
   ChevronRight,
-  Circle,
+  Clock,
   Headphones,
   Plane,
   ShieldCheck,
@@ -13,7 +13,7 @@ import {
 import { Link } from "react-router";
 import { formatRub, usePremiumState } from "../context/PremiumStateContext";
 
-const monthlyCashback = [4, 6, 3, 8, 5, 7, 4, 9, 12, 10, 15, 23];
+const savings = [2, 3, 1.5, 4, 2.5, 3, 2, 5, 3.5, 4.5, 6, 8.2];
 
 function QuickCard({
   to,
@@ -29,46 +29,48 @@ function QuickCard({
   return (
     <Link
       to={to}
-      className="flex min-h-[138px] flex-col justify-between rounded-2xl p-4"
+      className="rounded-2xl p-4 text-left"
       style={{ background: "var(--t-surface)", border: "1px solid var(--t-border-hi)" }}
     >
-      <div className="flex items-center justify-between">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF3FF]">
-          <Icon size={20} color="#4A90D9" />
+      <div className="mb-2 flex items-center justify-between">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full" style={{ background: "var(--t-surface-2)" }}>
+          <Icon size={18} color="#4A90D9" />
         </div>
-        <ChevronRight size={18} color="#8A9BB8" />
+        <ChevronRight size={16} color="var(--t-muted)" />
       </div>
-      <div>
-        <p className="text-[15px] font-bold leading-[18px]" style={{ color: "var(--t-text)" }}>{title}</p>
-        <p className="mt-1 text-xs leading-[15px]" style={{ color: "var(--t-muted)" }}>{subtitle}</p>
-      </div>
+      <p className="mt-2 text-sm font-semibold" style={{ color: "var(--t-text)" }}>
+        {title}
+      </p>
+      <p className="mt-1 text-xs leading-snug" style={{ color: "var(--t-muted)" }}>
+        {subtitle}
+      </p>
     </Link>
   );
 }
 
-function LimitCard({
+function LimitButton({
+  to,
   icon: Icon,
-  title,
+  label,
   value,
   color,
-  to,
 }: {
+  to: string;
   icon: React.ElementType;
-  title: string;
+  label: string;
   value: string;
   color: string;
-  to: string;
 }) {
   return (
     <Link
       to={to}
-      className="flex min-h-[84px] flex-1 flex-col justify-between rounded-2xl p-3"
+      className="flex flex-col items-start gap-2 rounded-2xl p-3 text-left"
       style={{ background: "var(--t-surface)", border: "1px solid var(--t-border-hi)" }}
     >
       <Icon size={22} color="#4A90D9" />
       <div>
-        <p className="text-[11px] leading-[13px]" style={{ color: "var(--t-muted)" }}>{title}</p>
-        <p className="mt-1 text-xs font-bold leading-[14px]" style={{ color }}>{value}</p>
+        <p className="text-xs" style={{ color: "var(--t-muted)" }}>{label}</p>
+        <p className="text-sm font-bold" style={{ color }}>{value}</p>
       </div>
     </Link>
   );
@@ -78,67 +80,66 @@ export function Dashboard() {
   const { level, nextLevel, progressPercent, amountToNext } = usePremiumState();
   const hasUnlimitedLounges = level.id === "prime";
 
-  const loungeLimitValue =
-    level.id === "base" ? "0/мес" : hasUnlimitedLounges ? "безлимит" : level.id === "classic" ? "0 из 2" : "0 из 8";
-  const loungeLimitColor = level.id === "base" ? "var(--t-muted)" : hasUnlimitedLounges ? "#12A150" : "#E52B35";
-  const restaurantLimitValue = level.id === "base" ? "нет" : level.id === "classic" ? "0 из 12" : level.id === "prime" ? "18 из 25" : "18 из 30";
-  const restaurantLimitColor = level.id === "base" ? "var(--t-muted)" : "#12A150";
-  const taxiLimitValue = level.id === "base" || level.id === "prime" ? "нет" : level.id === "classic" ? "0 из 12" : "29 из 30";
-  const taxiLimitColor = level.id === "base" || level.id === "prime" ? "var(--t-muted)" : "#D28B00";
-
   return (
-    <div className="min-h-full overflow-y-auto pb-24" style={{ background: "var(--t-bg)" }}>
-      <header className="px-6 pb-4 pt-10" style={{ background: "var(--t-surface)" }}>
+    <div className="flex min-h-full flex-col overflow-y-auto" style={{ background: "var(--t-bg)" }}>
+      <header className="px-5 pb-4 pt-10" style={{ background: "var(--t-surface)" }}>
         <div className="flex items-center justify-between">
-          <h1 className="text-[20px] font-bold leading-6" style={{ color: "var(--t-text)" }}>
+          <h1 className="text-[22px] font-semibold leading-7" style={{ color: "var(--t-text)" }}>
             Доброе утро, Александр
           </h1>
           <button className="relative">
-            <Bell size={22} color="var(--t-text)" />
-            <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#E52B35]" />
+            <Bell size={24} color="var(--t-text)" />
+            <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#E84545]" />
           </button>
         </div>
       </header>
 
-      <main className="flex flex-col gap-3 px-4 pt-3">
+      <main className="flex flex-col gap-3 px-3 pb-24 pt-3">
         <Link
           to="/status"
           className="rounded-2xl p-4"
           style={{ background: "var(--t-surface)", border: "1px solid var(--t-border-hi)" }}
         >
-          <div className="flex items-start justify-between">
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF3FF]">
-                <Trophy size={20} color="#4A90D9" />
-              </div>
-              <div>
-                <p className="text-sm font-bold" style={{ color: "var(--t-text)" }}>Ваш уровень:</p>
-                <p className="text-lg font-bold leading-6" style={{ color: "var(--t-text)" }}>{level.title}</p>
-              </div>
+          <div className="mb-3 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full" style={{ background: "var(--t-surface-2)" }}>
+              <Trophy size={20} color="#4A90D9" />
             </div>
-            <span className="rounded-full bg-[#DFF8EA] px-3 py-1 text-[10px] font-bold uppercase text-[#12A150]">
-              Активен
-            </span>
+            <p className="text-lg font-bold" style={{ color: "var(--t-text)" }}>
+              Ваш уровень: {level.title}
+            </p>
           </div>
 
-          <div className="mt-5 flex items-center justify-between text-xs">
-            <span style={{ color: "var(--t-muted)" }}>{nextLevel ? `Прогресс до ${nextLevel.title}` : "Максимальный уровень"}</span>
-            <span className="font-semibold text-[#4A90D9]">{progressPercent}%</span>
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-[13px]" style={{ color: "var(--t-muted)" }}>
+              {nextLevel ? `Прогресс до ${nextLevel.title}` : "Максимальный уровень"}
+            </p>
+            <p className="text-[13px] font-semibold text-[#4A90D9]">{progressPercent}%</p>
           </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#E8F1FF]">
-            <div className="h-full rounded-full bg-[#4A90D9]" style={{ width: `${progressPercent}%` }} />
+          <div className="mb-3 h-2 w-full rounded-full" style={{ background: "var(--t-surface-2)" }}>
+            <div className="h-2 rounded-full bg-[#4A90D9]" style={{ width: `${progressPercent}%` }} />
           </div>
 
-          <div className="mt-4 flex items-end justify-between">
-            <div>
-              <p className="text-xs" style={{ color: "var(--t-muted)" }}>Не хватает до {nextLevel?.title ?? "Прайм+"}</p>
-              <p className="mt-1 text-sm font-bold text-[#4A90D9]">{nextLevel ? formatRub(amountToNext) : "0 ₽"}</p>
-            </div>
-            <Link to="/upgrade" className="flex items-center gap-1 text-xs font-semibold text-[#4A90D9]">
-              Подробнее
-              <ChevronRight size={14} />
-            </Link>
-          </div>
+          <p className="text-[13px]" style={{ color: "var(--t-muted)" }}>
+            {nextLevel ? (
+              <>
+                До следующего уровня <span className="font-semibold text-[#4A90D9]">{formatRub(amountToNext)}</span> на счету
+              </>
+            ) : (
+              "Условия верхнего уровня выполнены"
+            )}
+          </p>
+          <p className="mt-0.5 text-[13px]" style={{ color: "var(--t-muted)" }}>
+            Пересмотр: 15 июля 2026
+          </p>
+        </Link>
+
+        <Link
+          to="/upgrade"
+          className="-mt-1 flex items-center justify-center gap-1.5 rounded-2xl py-3 text-sm font-semibold text-[#4A90D9]"
+          style={{ background: "var(--t-surface)" }}
+        >
+          Изменить баланс и пересчитать уровень
+          <ChevronRight size={16} strokeWidth={2.2} />
         </Link>
 
         <div className="grid grid-cols-2 gap-3">
@@ -156,77 +157,54 @@ export function Dashboard() {
           />
         </div>
 
-        <Link
-          to="/privileges/insurance"
-          className="flex items-center gap-3 rounded-2xl p-4"
-          style={{ background: "var(--t-surface)", border: "1px solid var(--t-border-hi)" }}
-        >
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF3FF]">
-            <ShieldCheck size={20} color="#4A90D9" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <p className="truncate text-sm font-bold" style={{ color: "var(--t-text)" }}>Страховка в поездках</p>
-              <span className="rounded-full bg-[#DFF8EA] px-2 py-0.5 text-[10px] font-bold uppercase text-[#12A150]">Активна</span>
-            </div>
-            <p className="mt-1 text-xs" style={{ color: "var(--t-muted)" }}>ВЗР · покрытие до 1 млн €</p>
-          </div>
-          <ChevronRight size={18} color="#8A9BB8" />
-        </Link>
-
         <section>
-          <h2 className="mb-3 text-lg font-bold" style={{ color: "var(--t-text)" }}>Доступные лимиты</h2>
-          <div className="flex gap-2">
-            <LimitCard
+          <h2 className="mb-2.5 text-lg font-semibold" style={{ color: "var(--t-text)" }}>
+            Доступные лимиты
+          </h2>
+          <div className="grid grid-cols-3 gap-2">
+            <LimitButton
               to="/privileges/lounge"
               icon={Plane}
-              title="Бизнес-залы"
-              value={loungeLimitValue}
-              color={loungeLimitColor}
+              label="Бизнес-залы"
+              value={hasUnlimitedLounges ? "безлимит" : "0 из 8"}
+              color={hasUnlimitedLounges ? "#27AE60" : "#E84545"}
             />
-            <LimitCard
+            <LimitButton
               to="/privileges/restaurants"
               icon={UtensilsCrossed}
-              title="Рестораны"
-              value={restaurantLimitValue}
-              color={restaurantLimitColor}
+              label="Рестораны"
+              value="18 из 30"
+              color="#27AE60"
             />
-            <LimitCard
+            <LimitButton
               to="/privileges/taxi"
               icon={Car}
-              title="Такси"
-              value={taxiLimitValue}
-              color={taxiLimitColor}
+              label="Такси"
+              value={level.id === "prime" ? "нет" : "29 из 30"}
+              color="#E6A817"
             />
           </div>
         </section>
 
         <Link
           to="/history"
-          className="rounded-2xl p-4"
+          className="w-full rounded-2xl p-4 text-left"
           style={{ background: "var(--t-surface)", border: "1px solid var(--t-border-hi)" }}
         >
-          <div className="flex items-center justify-between">
-            <p className="text-sm" style={{ color: "var(--t-muted)" }}>Моя выгода</p>
-            <ChevronRight size={18} color="#8A9BB8" />
+          <div className="mb-1 flex items-center justify-between">
+            <p className="text-[15px]" style={{ color: "var(--t-muted)" }}>Моя выгода</p>
+            <ChevronRight size={18} color="var(--t-muted)" />
           </div>
-          <p className="mt-2 text-2xl font-bold leading-7" style={{ color: "var(--t-text)" }}>47 320 ₽</p>
-          <p className="mt-1 text-xs text-[#12A150]">↗ +18% к прошлому году</p>
-          <div className="mt-4 flex items-center justify-between text-[10px]">
-            <span style={{ color: "var(--t-muted)" }}>Кэшбэк в этом месяце</span>
-            <span className="font-bold" style={{ color: "var(--t-text)" }}>23 000 / 30 000 ₽</span>
-          </div>
-          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#E8F1FF]">
-            <div className="h-full w-[77%] rounded-full bg-[#E6A817]" />
-          </div>
-          <div className="mt-4 flex h-9 items-end gap-1">
-            {monthlyCashback.map((value, index) => (
+          <p className="text-[26px] font-bold leading-8" style={{ color: "var(--t-text)" }}>54 500 ₽</p>
+          <p className="mb-3 text-[13px]" style={{ color: "var(--t-muted)" }}>Экономия за 12 месяцев</p>
+          <div className="flex h-10 items-end gap-1">
+            {savings.map((val, index) => (
               <div
-                key={`${value}-${index}`}
+                key={`${val}-${index}`}
                 className="flex-1 rounded-sm"
                 style={{
-                  height: value,
-                  background: index === monthlyCashback.length - 1 ? "#4A90D9" : "#DCEBFF",
+                  height: `${(val / 8.2) * 40}px`,
+                  background: index === savings.length - 1 ? "#4A90D9" : "var(--t-surface-2)",
                 }}
               />
             ))}
@@ -234,20 +212,35 @@ export function Dashboard() {
         </Link>
 
         <Link
-          to="/manager"
-          className="flex items-center gap-3 rounded-2xl p-4"
+          to="/privileges/insurance"
+          className="flex w-full items-center gap-3 rounded-2xl p-4"
           style={{ background: "var(--t-surface)", border: "1px solid var(--t-border-hi)" }}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF3FF]">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full" style={{ background: "var(--t-surface-2)" }}>
+            <ShieldCheck size={20} color="#4A90D9" />
+          </div>
+          <div className="flex-1 text-left">
+            <p className="text-xs" style={{ color: "var(--t-muted)" }}>Страховка в поездках</p>
+            <p className="text-[15px] font-semibold" style={{ color: "var(--t-text)" }}>Полис активен</p>
+          </div>
+          <ChevronRight size={18} color="var(--t-muted)" />
+        </Link>
+
+        <Link
+          to="/manager"
+          className="flex w-full items-center gap-3 rounded-2xl p-4"
+          style={{ background: "var(--t-surface)", border: "1px solid var(--t-border-hi)" }}
+        >
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full" style={{ background: "var(--t-surface-2)" }}>
             <Headphones size={20} color="#4A90D9" />
           </div>
-          <div className="min-w-0 flex-1">
+          <div className="flex-1 text-left">
             <p className="text-xs" style={{ color: "var(--t-muted)" }}>Мой менеджер</p>
-            <p className="text-base font-bold leading-5" style={{ color: "var(--t-text)" }}>Андрей</p>
+            <p className="text-[15px] font-semibold" style={{ color: "var(--t-text)" }}>Андрей</p>
           </div>
           <div className="flex items-center gap-1">
-            <Circle size={8} fill="#12A150" strokeWidth={0} />
-            <p className="text-xs" style={{ color: "var(--t-muted)" }}>2 мин</p>
+            <Clock size={14} color="var(--t-muted)" />
+            <p className="text-[13px]" style={{ color: "var(--t-muted)" }}>2 мин</p>
           </div>
         </Link>
       </main>

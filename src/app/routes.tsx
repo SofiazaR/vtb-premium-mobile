@@ -19,7 +19,6 @@ function AppLayout() {
   const location = useLocation();
   const vars = theme === "dark" ? DARK_VARS : LIGHT_VARS;
   const hideBottomNav =
-    location.pathname === "/status" ||
     location.pathname === "/manager" ||
     location.pathname.startsWith("/upgrade") ||
     /^\/privileges\/[^/]+$/.test(location.pathname);
