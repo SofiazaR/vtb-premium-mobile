@@ -1,7 +1,6 @@
 import {
   AlertTriangle,
   CheckCircle2,
-  ChevronLeft,
   CircleDot,
   ClipboardCheck,
   FileText,
@@ -16,6 +15,7 @@ import {
 import { useNavigate, useParams } from "react-router";
 import { categoryTitles, privileges } from "../data/vtbPremium";
 import { usePremiumState } from "../context/PremiumStateContext";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
 
 const loungeRules = [
   ["0 посещений в месяц", "если условия пакета не выполнены"],
@@ -122,18 +122,11 @@ export function PrivilegeCard() {
 
   return (
     <div className="flex min-h-full flex-col pb-32" style={{ backgroundColor: "var(--t-bg)" }}>
-      <header
-        className="sticky top-0 z-20 flex items-center justify-between border-b px-5 pb-4 pt-8 backdrop-blur"
-        style={{ backgroundColor: "var(--t-header)", borderColor: "var(--t-border)" }}
-      >
-        <button onClick={() => navigate(-1)} className="-ml-2 rounded-lg p-2 text-[#0077FF]">
-          <ChevronLeft size={24} />
-        </button>
-        <span className="text-base font-medium" style={{ color: "var(--t-text)" }}>
-          {isInsurance ? "Страховка в поездках" : isTelemed ? "Доктис" : isLounge ? "Бизнес-залы" : detail.title}
-        </span>
-        <div className="h-10 w-10" />
-      </header>
+      <div className="px-3 pt-4">
+        <ScreenHeader
+          title={isInsurance ? "Страховка в поездках" : isTelemed ? "Доктис" : isLounge ? "Бизнес-залы" : detail.title}
+        />
+      </div>
 
       {isInsurance ? (
         <section className="px-3 pb-4 pt-5">

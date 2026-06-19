@@ -1,5 +1,6 @@
-import { Calendar, ChevronLeft, Clock, Headphones, MessageCircle, Phone, Star } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Calendar, Clock, MessageCircle, Phone, Star } from "lucide-react";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
+import managerPhoto from "../assets/manager.png";
 
 const history = [
   { date: "12 мая 2026", topic: "Подбор инвестиционного продукта", duration: "15 мин" },
@@ -8,31 +9,17 @@ const history = [
 ];
 
 export function PersonalManager() {
-  const navigate = useNavigate();
-
   return (
     <div className="flex min-h-full flex-col" style={{ backgroundColor: "var(--t-bg)" }}>
-      <header
-        className="flex items-center gap-3 border-b px-4 pb-3 pt-12"
-        style={{ backgroundColor: "var(--t-surface)", borderColor: "var(--t-border)" }}
-      >
-        <button
-          onClick={() => navigate(-1)}
-          className="flex h-9 w-9 items-center justify-center rounded-full"
-          style={{ backgroundColor: "var(--t-surface-2)", color: "var(--t-text)" }}
-        >
-          <ChevronLeft size={20} strokeWidth={2.5} />
-        </button>
-        <p className="text-[17px] font-semibold" style={{ color: "var(--t-text)" }}>
-          Мой менеджер
-        </p>
-      </header>
+      <div className="px-3 pb-3 pt-4">
+        <ScreenHeader title="Мой менеджер" />
+      </div>
 
-      <main className="flex-1 overflow-y-auto pb-8">
+      <main className="flex-1 pb-8">
         <section className="mb-3 px-5 pb-6 pt-6" style={{ backgroundColor: "var(--t-surface)" }}>
           <div className="mb-5 flex flex-col items-center text-center">
-            <div className="mb-3 flex h-20 w-20 items-center justify-center rounded-full" style={{ backgroundColor: "var(--t-surface-2)" }}>
-              <Headphones size={36} color="#0050A0" />
+            <div className="mb-3 h-20 w-20 overflow-hidden rounded-full" style={{ backgroundColor: "var(--t-surface-2)" }}>
+              <img src={managerPhoto} alt="Андрей Петров" className="h-full w-full object-cover" />
             </div>
             <p className="text-[22px] font-bold leading-7" style={{ color: "var(--t-text)" }}>
               Андрей Петров

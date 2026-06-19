@@ -3,7 +3,6 @@ import {
   Car,
   ChevronRight,
   Clock,
-  Headphones,
   Plane,
   ShieldCheck,
   Stethoscope,
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import { formatRub, usePremiumState } from "../context/PremiumStateContext";
+import managerPhoto from "../assets/manager.png";
 
 const savings = [2, 3, 1.5, 4, 2.5, 3, 2, 5, 3.5, 4.5, 6, 8.2];
 
@@ -231,8 +231,8 @@ export function Dashboard() {
           className="flex w-full items-center gap-3 rounded-2xl p-4"
           style={{ background: "var(--t-surface)", border: "1px solid var(--t-border-hi)" }}
         >
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full" style={{ background: "var(--t-surface-2)" }}>
-            <Headphones size={20} color="#4A90D9" />
+          <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-full" style={{ background: "var(--t-surface-2)" }}>
+            <img src={managerPhoto} alt="Андрей" className="h-full w-full object-cover" />
           </div>
           <div className="flex-1 text-left">
             <p className="text-xs" style={{ color: "var(--t-muted)" }}>Мой менеджер</p>

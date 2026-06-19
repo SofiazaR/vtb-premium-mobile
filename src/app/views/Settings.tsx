@@ -1,7 +1,7 @@
-import { ChevronLeft, Sun, Moon, Bell, Shield, Smartphone, Info, ChevronRight } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Sun, Moon, Bell, Shield, Smartphone, Info, ChevronRight } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
 
 function Toggle({ enabled, onChange }: { enabled: boolean; onChange: () => void }) {
   return (
@@ -58,31 +58,15 @@ function SettingsRow({
 }
 
 export function Settings() {
-  const navigate = useNavigate();
   const { theme, setTheme } = useTheme();
 
   const isLight = theme === "light";
 
   return (
     <div className="flex flex-col min-h-full pb-8">
-      {/* Header */}
-      <header
-        className="px-5 pt-8 pb-4 flex items-center sticky top-0 backdrop-blur z-20"
-        style={{ backgroundColor: "var(--t-header)" }}
-      >
-        <button
-          onClick={() => navigate(-1)}
-          className="p-2 -ml-2 rounded-full transition"
-          style={{ color: "var(--t-text)" }}
-          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "var(--t-overlay)")}
-          onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
-        >
-          <ChevronLeft size={24} />
-        </button>
-        <h1 className="text-lg font-medium ml-2" style={{ color: "var(--t-text)" }}>
-          Настройки
-        </h1>
-      </header>
+      <div className="px-5 pt-4 pb-2">
+        <ScreenHeader title="Настройки" />
+      </div>
 
       {/* Theme Switcher — hero block */}
       <div className="px-5 mt-4 mb-6">

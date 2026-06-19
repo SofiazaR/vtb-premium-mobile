@@ -1,6 +1,7 @@
-import { ChevronLeft, ChevronRight, CreditCard, Plane, Sparkles, Trophy } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { ChevronRight, CreditCard, Plane, Sparkles, Trophy } from "lucide-react";
+import { Link } from "react-router";
 import { formatMillion, formatRub, premiumLevels, usePremiumState } from "../context/PremiumStateContext";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
 
 function LevelPill({ title, active }: { title: string; active: boolean }) {
   return (
@@ -18,19 +19,12 @@ function LevelPill({ title, active }: { title: string; active: boolean }) {
 }
 
 export function UpgradeLevel() {
-  const navigate = useNavigate();
   const { balance, setBalance, level, nextLevel, progressPercent, amountToNext } = usePremiumState();
   const target = nextLevel ?? level;
 
   return (
     <div className="flex min-h-full flex-col gap-5 px-3 pb-8 pt-4" style={{ backgroundColor: "var(--t-bg)" }}>
-      <header className="flex h-6 items-center justify-between">
-        <button onClick={() => navigate(-1)} className="-ml-1 rounded-full" style={{ color: "var(--t-text)" }}>
-          <ChevronLeft size={24} strokeWidth={2.4} />
-        </button>
-        <h1 className="text-xl font-bold leading-6" style={{ color: "var(--t-text)" }}>Перейти уровнем выше</h1>
-        <div className="w-6" />
-      </header>
+      <ScreenHeader title="Перейти уровнем выше" />
 
       <section
         className="rounded-2xl border p-4"

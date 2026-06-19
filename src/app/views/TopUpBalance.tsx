@@ -1,7 +1,8 @@
-import { ChevronLeft, CreditCard, ShieldCheck } from "lucide-react";
+import { CreditCard, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { formatRub, usePremiumState } from "../context/PremiumStateContext";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
 
 export function TopUpBalance() {
   const navigate = useNavigate();
@@ -17,13 +18,7 @@ export function TopUpBalance() {
 
   return (
     <div className="flex min-h-full flex-col gap-5 px-3 pb-8 pt-4" style={{ backgroundColor: "var(--t-bg)" }}>
-      <header className="flex h-6 items-center justify-between">
-        <button onClick={() => navigate(-1)} className="-ml-1 rounded-full" style={{ color: "var(--t-text)" }}>
-          <ChevronLeft size={24} strokeWidth={2.4} />
-        </button>
-        <h1 className="text-xl font-bold leading-6" style={{ color: "var(--t-text)" }}>Пополнить баланс</h1>
-        <div className="w-6" />
-      </header>
+      <ScreenHeader title="Пополнить баланс" />
 
       <section
         className="rounded-2xl border p-4"

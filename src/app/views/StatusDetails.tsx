@@ -1,6 +1,7 @@
-import { Check, ChevronLeft, ChevronRight, Circle, Trophy, UserRound } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { Check, ChevronRight, Circle, Trophy, UserRound } from "lucide-react";
+import { Link } from "react-router";
 import { formatMillion, formatRub, usePremiumState } from "../context/PremiumStateContext";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
 
 function StatusCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -14,7 +15,6 @@ function StatusCard({ children, className = "" }: { children: React.ReactNode; c
 }
 
 export function StatusDetails() {
-  const navigate = useNavigate();
   const { balance, level, nextLevel, progressPercent, amountToNext } = usePremiumState();
   const hasPrime = level.id === "prime";
 
@@ -34,15 +34,7 @@ export function StatusDetails() {
 
   return (
     <div className="flex min-h-full flex-col gap-5 px-3 pb-8 pt-4" style={{ backgroundColor: "var(--t-bg)" }}>
-      <header className="flex h-6 items-center justify-between">
-        <button onClick={() => navigate(-1)} className="-ml-1 rounded-full" style={{ color: "var(--t-muted)" }}>
-          <ChevronLeft size={24} strokeWidth={2.4} />
-        </button>
-        <h1 className="text-xl font-bold leading-6" style={{ color: "var(--t-text)" }}>
-          Мой статус
-        </h1>
-        <div className="w-6" />
-      </header>
+      <ScreenHeader title="Мой статус" />
 
       <div className="flex flex-col gap-6">
         <StatusCard className="min-h-[89px]">

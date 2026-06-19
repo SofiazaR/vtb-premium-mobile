@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { Link, useSearchParams } from "react-router";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
 import { privileges, type CategoryId } from "../data/vtbPremium";
 import { type PremiumLevelId, usePremiumState } from "../context/PremiumStateContext";
 
@@ -148,7 +149,6 @@ const availablePrivilegeIdsByLevel: Record<PremiumLevelId, string[]> = {
 };
 
 export function PrivilegesCatalog() {
-  const navigate = useNavigate();
   const { level } = usePremiumState();
   const [params] = useSearchParams();
   const initialCategory = (params.get("category") as CategoryId | null) ?? "all";
@@ -177,17 +177,14 @@ export function PrivilegesCatalog() {
 
   return (
     <div className="flex min-h-full flex-col gap-5 px-3 pb-8 pt-4" style={{ backgroundColor: "var(--t-bg)" }}>
-      <header className="flex h-6 w-full items-center justify-between">
-        <button onClick={() => navigate(-1)} className="-ml-1 rounded-full" style={{ color: "var(--t-text)" }}>
-          <ChevronLeft size={24} strokeWidth={2.4} />
-        </button>
-        <h1 className="text-xl font-bold leading-6" style={{ color: "var(--t-text)" }}>
-          Привилегии
-        </h1>
-        <button className="rounded-full" style={{ color: "var(--t-text)" }}>
-          <SlidersHorizontal size={24} strokeWidth={2.2} />
-        </button>
-      </header>
+      <ScreenHeader
+        title="Привилегии"
+        right={
+          <button className="rounded-full" style={{ color: "var(--t-text)" }} aria-label="Фильтры">
+            <SlidersHorizontal size={24} strokeWidth={2.2} />
+          </button>
+        }
+      />
 
       <section className="-mx-3 border-y px-3 py-3" style={{ backgroundColor: "var(--t-surface)", borderColor: "var(--t-border)" }}>
         <div className="flex gap-2 overflow-x-auto no-scrollbar">

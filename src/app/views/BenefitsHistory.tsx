@@ -1,5 +1,5 @@
-import { CheckCircle2, ChevronLeft, ChevronRight, Circle, HelpCircle } from "lucide-react";
-import { useNavigate } from "react-router";
+import { CheckCircle2, ChevronRight, Circle, HelpCircle } from "lucide-react";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
 
 const benefitStructure = [
   ["Рестораны", "21 000 ₽", "#20C779"],
@@ -33,28 +33,21 @@ function Donut() {
             "conic-gradient(#20C779 0 38%, #4A90D9 38% 68%, #8B5CF6 68% 86%, #F59E0B 86% 93%, #22C55E 93% 98%, #E84545 98% 100%)",
         }}
       />
-      <div className="absolute inset-[22px] rounded-full bg-white" />
+      <div className="absolute inset-[22px] rounded-full" style={{ backgroundColor: "var(--t-surface)" }} />
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <p className="text-base font-bold leading-5 text-[#071B35]">54 500</p>
-        <p className="text-[10px] text-[#8A9BB8]">всего выгоды</p>
+        <p className="text-base font-bold leading-5" style={{ color: "var(--t-text)" }}>54 500</p>
+        <p className="text-[10px]" style={{ color: "var(--t-muted)" }}>всего выгоды</p>
       </div>
     </div>
   );
 }
 
 export function BenefitsHistory() {
-  const navigate = useNavigate();
-
   return (
-    <div className="min-h-full overflow-y-auto pb-8" style={{ backgroundColor: "var(--t-bg)" }}>
-      <header className="sticky top-0 z-10 flex items-center gap-3 border-b px-5 pb-4 pt-10" style={{ backgroundColor: "var(--t-surface)", borderColor: "var(--t-border)" }}>
-        <button onClick={() => navigate(-1)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF3FF]">
-          <ChevronLeft size={20} color="#8A9BB8" />
-        </button>
-        <h1 className="text-base font-bold" style={{ color: "var(--t-text)" }}>Вы сэкономили</h1>
-      </header>
+    <div className="flex min-h-full flex-col px-4 pb-8 pt-4" style={{ backgroundColor: "var(--t-bg)" }}>
+      <ScreenHeader title="Вы сэкономили" />
 
-      <main className="flex flex-col gap-3 px-4 pt-4">
+      <main className="mt-4 flex flex-col gap-3">
         <section>
           <div className="flex items-start justify-between">
             <div>

@@ -1,6 +1,7 @@
-import { ChevronLeft, Plane, ShieldCheck, Sparkles, Trophy, Utensils } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { Plane, ShieldCheck, Sparkles, Trophy, Utensils } from "lucide-react";
+import { Link } from "react-router";
 import { usePremiumState } from "../context/PremiumStateContext";
+import { ScreenHeader } from "../components/shared/ScreenHeader";
 
 const iconMap = {
   lounge: Plane,
@@ -34,19 +35,12 @@ function BenefitTile({
 }
 
 export function NewLevel() {
-  const navigate = useNavigate();
   const { level } = usePremiumState();
   const isPrime = level.id === "prime";
 
   return (
     <div className="flex min-h-full flex-col gap-5 px-3 pb-8 pt-4" style={{ backgroundColor: "var(--t-bg)" }}>
-      <header className="flex h-6 items-center justify-between">
-        <button onClick={() => navigate(-1)} className="-ml-1 rounded-full" style={{ color: "var(--t-text)" }}>
-          <ChevronLeft size={24} strokeWidth={2.4} />
-        </button>
-        <h1 className="text-xl font-bold leading-6" style={{ color: "var(--t-text)" }}>Новый уровень</h1>
-        <div className="w-6" />
-      </header>
+      <ScreenHeader title="Новый уровень" />
 
       <section
         className="overflow-hidden rounded-[28px] p-6 text-white"
