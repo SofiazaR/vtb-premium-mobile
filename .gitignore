@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+dist/
+.vite/
+codex-git/
+reference-import/
+*.log
+*.zip
+.DS_Store

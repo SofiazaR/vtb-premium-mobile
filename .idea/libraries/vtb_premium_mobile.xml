@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="vtb-premium-mobile">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/vtb-premium-mobile-project-20260518-140746.zip!/" />
+      <root url="jar://$PROJECT_DIR$/vtb-premium-mobile-export.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
